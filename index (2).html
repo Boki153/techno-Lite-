@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="utf-8">
+<title>Techno Lite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--ink:#1c1e21;--mute:#65676b;--line:#dddfe2;--main:#1b6ef3;--soft:#e7f0ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18191a;--card:#242526;--ink:#e4e6eb;--mute:#b0b3b8;--line:#3a3b3c;--main:#4c8dff;--soft:#263951}}
+:root[data-theme="dark"]{--bg:#18191a;--card:#242526;--ink:#e4e6eb;--mute:#b0b3b8;--line:#3a3b3c;--main:#4c8dff;--soft:#263951}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
+.hide{display:none!important}
+header{background:var(--main);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:24px;font-weight:300}
+header b{font-weight:800}
+nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{flex:1;padding:8px 2px;border:0;background:none;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px}
+nav button.on{color:var(--main);border-color:var(--main);font-weight:600}
+.ic{font-size:20px;line-height:1}
+main{max-width:620px;margin:0 auto;padding:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:70px;resize:vertical}
+button.b{width:100%;background:var(--main);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+button.b.s{width:auto;padding:8px 14px}
+button.g{background:none;border:0;color:var(--mute);font:inherit;padding:6px 10px;cursor:pointer;border-radius:6px}
+button.g.on{color:var(--main);font-weight:600}
+button.lk{background:none;border:0;color:var(--main);font:inherit;cursor:pointer;padding:6px;text-align:center;width:100%}
+button.ok{background:#42b72a;color:#fff;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+.auth{max-width:400px;margin:0 auto;padding:18px 14px}
+.brand{text-align:center;margin:10px 0 16px;font-size:34px;font-weight:300;color:var(--main)}
+.brand b{font-weight:800}
+.err{color:#d93025;font-size:14px;min-height:20px;margin:4px 0}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--main);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.nm{font-weight:600}.tm,small{font-size:12px;color:var(--mute)}
+.tx{white-space:pre-wrap;margin:6px 0 8px;word-break:break-word}
+.act{display:flex;border-top:1px solid var(--line);padding-top:4px;gap:4px;flex-wrap:wrap}
+.row{display:flex;gap:8px}
+.bub{padding:9px 12px;border-radius:12px;margin:6px 0;white-space:pre-wrap;max-width:85%;word-break:break-word}
+.bub.me{background:var(--main);color:#fff;margin-left:auto}
+.bub.ai{background:var(--soft)}
+.set{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border:0}
+.set input[type=checkbox]{width:22px;height:22px;margin:0}
+h3{margin:0 0 6px}
+.cr{text-align:center;font-size:12px;color:var(--mute);padding:16px 10px}
+.langsel{width:auto;display:block;margin:0 auto 10px}
+.stories{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px}
+.story{flex:none;width:96px;height:150px;border-radius:12px;color:#fff;padding:8px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;overflow:hidden}
+.story.add{background:var(--card);color:var(--ink);border:1px solid var(--line);align-items:center;justify-content:center;text-align:center;cursor:pointer;gap:6px}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--main);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center}
+.st{font-weight:600;word-break:break-word;overflow:hidden}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:16px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.aih{font-size:22px;background:linear-gradient(90deg,#22d3ee,#6d5dfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH ============ -->
+<div id="auth">
+ <div class="auth">
+  <div class="brand"><b>Techno</b> Lite</div>
+  <select id="lang-a" class="langsel" aria-label="Language"><option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option></select>
+
+  <div id="v-login" class="card">
+    <input id="li-id" type="email" data-p="idph" placeholder="Email galchi (fknf maqaa@gmail.com)" autocomplete="username">
+    <input id="li-pw" type="password" data-p="pw" placeholder="Jecha icciitii" autocomplete="current-password">
+    <div class="err" id="li-err"></div>
+    <button class="b" id="li-go" data-i="login">Seeni</button>
+    <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
+    <button class="ok" style="width:100%" data-go="signup" data-i="newacc">Account haaraa banuu</button>
+  </div>
+
+  <div id="v-signup" class="card hide">
+    <h3 data-i="newacc">Account haaraa banuu</h3><small data-i="easy">Salphaa fi bilisaa dha.</small>
+    <div class="row"><input id="su-f" data-p="fn" placeholder="Maqaa"><input id="su-l" data-p="ln" placeholder="Maqaa abbaa"></div>
+    <input id="su-id" type="email" data-p="idph" placeholder="Email galchi (fknf maqaa@gmail.com)">
+    <input id="su-pw" type="password" data-p="newpw6" placeholder="Jecha icciitii haaraa (6 ol)">
+    <input id="su-pw2" type="password" data-p="pw2" placeholder="Jecha icciitii deebisii galchi">
+    <div class="err" id="su-err"></div>
+    <button class="ok" style="width:100%" id="su-go" data-i="signup">Galmaa’i</button>
+    <button class="lk" data-go="login" data-i="haveacc">Account qabdaa? Seeni</button>
+  </div>
+ </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hide">
+<header><svg width="34" height="34" viewBox="0 0 48 48" role="img" aria-label="Techno Lite"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6d5dfc"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="12" fill="url(#tg)" stroke="rgba(255,255,255,.65)" stroke-width="2"/><path d="M13 15h22M24 15v20M24 26h8" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="13" cy="15" r="4.2" fill="#fff"/><circle cx="35" cy="15" r="4.2" fill="#fff"/><circle cx="24" cy="36" r="4.2" fill="#fff"/><circle cx="34" cy="26" r="2.6" fill="#fff"/></svg><span><b>Techno</b> Lite</span></header>
+<nav id="nav">
+  <button data-t="feed" class="on"><span class="ic">🏠</span><span data-i="feed">Fuula Duraa</span></button>
+  <button data-t="fr"><span class="ic">👥</span><span data-i="vfr">Hiriyyoota</span></button>
+  <button data-t="chat"><span class="ic">💬</span><span data-i="chat">Haasaa</span></button>
+  <button data-t="vid"><span class="ic">🎬</span><span data-i="video">Viidiyoo</span></button>
+  <button data-t="ai"><span class="ic">✨</span><span data-i="ai">AI Mode</span></button>
+  <button data-t="menu"><span class="ic">☰</span><span data-i="menu">Menu</span></button>
+</nav>
+<main>
+
+<section id="t-feed">
+  <div id="stories" class="stories"></div>
+  <div id="strow" class="card hide"><input id="sti" data-p="storyph" placeholder="Seenaa barreessi..."><button class="b" id="stgo" data-i="post">Maxxansi</button></div>
+  <div class="card">
+    <textarea id="np" data-p="whatmind" placeholder="Maal yaadda?"></textarea>
+    <button class="b" id="post" data-i="post">Maxxansi</button>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="t-fr" class="hide">
+  <div class="card"><h3 data-i="sugg">Namoota Techno Lite irra jiran</h3><div id="sugg"></div></div>
+</section>
+
+<section id="t-chat" class="hide">
+  <div class="card">
+    <h3 data-i="chat">Haasaa Waliinii (Live Chat)</h3>
+    <small style="display:block;margin-bottom:8px">Namoonni linkii kanaan seenan hundi asitti wal-dubbisuu danda'u.</small>
+    <div id="chmsgs" style="max-height:360px;overflow-y:auto;padding:4px"></div>
+    <div class="row">
+      <input id="chin" data-p="typemsg" placeholder="Ergaa barreessi..." autocomplete="off">
+      <button class="b s" id="chsend" data-i="send" style="margin-top:5px">Ergi</button>
+    </div>
+  </div>
+</section>
+
+<section id="t-vid" class="hide">
+  <div class="card"><input type="file" id="vf" accept="video/*"><input id="vc" data-p="vidph" placeholder="Ibsa..."><button class="b" id="vpost" data-i="uploadvid">Viidiyoo maxxansi</button><small data-i="vidnote">Viidiyoon yeroo fuula haaromsitu ni badu.</small></div>
+  <div id="vlist"></div>
+</section>
+
+<section id="t-ai" class="hide">
+  <div class="card">
+    <h3 class="aih">✨ AI Mode</h3><div id="chips" class="chips"></div>
+    <div id="chat" aria-live="polite" style="max-height:300px;overflow-y:auto;margin-top:8px"></div>
+    <div class="row"><input id="aq" data-p="yourq" placeholder="Gaaffii kee..." autocomplete="off"><button class="b s" id="ask" style="margin-top:5px" data-i="send">Ergi</button></div>
+  </div>
+</section>
+
+<section id="t-menu" class="hide">
+  <div class="card">
+    <div class="top"><div class="av" id="mav"></div><div><div class="nm" id="mname"></div><small id="mid"></small></div></div>
+  </div>
+  <div class="card">
+    <h3 data-i="settings">Settings</h3>
+    <div class="set"><span data-i="langlabel">Afaan</span><select id="lang-m" style="width:auto" aria-label="Language"><option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option></select></div>
+    <label class="set"><span data-i="dark">Dark mode</span><input type="checkbox" id="s-dark"></label>
+  </div>
+  <div class="card">
+    <button class="b" id="logout" style="background:#6b7280" data-i="logout">Ba’i (Log out)</button>
+  </div>
+</section>
+</main>
+</div>
+
+<footer class="cr">© 2026 Techno Lite · Boki and Amo. All rights reserved.</footer>
+
+<script>
+const SUPABASE_URL = "https://gswqoxutxzurmbsnikhq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pVeRKRkQ0Di8VFQ2cIS7_Q_xPTXBcRT";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+var LANG = "om", currentUser = null, localStories = [];
+function $(i){return document.getElementById(i);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function ago(ts){var m=Math.floor((Date.now()-new Date(ts).getTime())/60000);if(m<1)return _t("now");if(m<60)return m+" "+_t("min");var h=Math.floor(m/60);return h<24?h+" "+_t("hr"):Math.floor(h/24)+" "+_t("day");}
+
+var T={
+om:{idph:"Email galchi",pw:"Jecha icciitii",login:"Seeni",newacc:"Account haaraa banuu",easy:"Salphaa fi bilisaa dha.",fn:"Maqaa",ln:"Maqaa abbaa",newpw6:"Jecha icciitii haaraa (6 ol)",pw2:"Jecha icciitii deebisii galchi",signup:"Galmaa’i",haveacc:"Account qabdaa? Seeni",feed:"Fuula Duraa",vfr:"Hiriyyoota",chat:"Haasaa",video:"Viidiyoo",ai:"AI Mode",menu:"Menu",whatmind:"Maal yaadda?",post:"Maxxansi",yourq:"Gaaffii kee...",send:"Ergi",settings:"Settings",langlabel:"Afaan",dark:"Dark mode",logout:"Ba’i (Log out)",like:"Jaalala",del:"Haqi",now:"amma",min:"daq.",hr:"sa’aa",day:"guyyaa",e_name:"Maqaa fi maqaa abbaa galchi.",e_id:"Email sirrii galchi.",e_pw6:"Jechi icciitii yoo xiqqaate 6 ta’uu qaba.",e_pwm:"Jechi icciitii lamaan wal hin fakkaatan.",typemsg:"Ergaa barreessi...",sugg:"Namoota Techno Lite irra jiran",story:"Seenaa kee",storyph:"Seenaa barreessi...",uploadvid:"Viidiyoo maxxansi",vidph:"Ibsa...",vidnote:"Viidiyoon yeroo fuula haaromsitu ni badu.",greet:"Akkam! Baga nagaan gara Techno Lite dhuftan."},
+en:{idph:"Enter email",pw:"Password",login:"Log in",newacc:"Create new account",easy:"It’s quick and free.",fn:"First name",ln:"Last name",newpw6:"New password (6+ characters)",pw2:"Confirm password",signup:"Sign up",haveacc:"Already have an account? Log in",feed:"Home",vfr:"Friends",chat:"Chat",video:"Video",ai:"AI Mode",menu:"Menu",whatmind:"What’s on your mind?",post:"Post",yourq:"Your question...",send:"Send",settings:"Settings",langlabel:"Language",dark:"Dark mode",logout:"Log out",like:"Like",del:"Delete",now:"now",min:"min",hr:"h",day:"d",e_name:"Enter your first and last name.",e_id:"Enter a valid email.",e_pw6:"Password must be at least 6 characters.",e_pwm:"The two passwords do not match.",typemsg:"Type a message...",sugg:"People on Techno Lite",story:"Your story",storyph:"Write a story...",uploadvid:"Post video",vidph:"Caption...",vidnote:"Videos are kept only until you reload.",greet:"Hi! Welcome to Techno Lite."},
+am:{idph:"ኢሜይል አስገባ",pw:"የይለፍ ቃል",login:"ግባ",newacc:"አዲስ መለያ ክፈት",easy:"ቀላል እና ነፃ ነው።",fn:"ስም",ln:"የአባት ስም",newpw6:"አዲስ የይለፍ ቃል (6+ ፊደላት)",pw2:"የይለፍ ቃል አረጋግጥ",signup:"ተመዝገብ",haveacc:"መለያ አለህ? ግባ",feed:"ዋና ገጽ",vfr:"ጓደኞች",chat:"ውይይት",video:"ቪዲዮ",ai:"AI Mode",menu:"ምናሌ",whatmind:"ምን እያሰብክ ነው?",post:"ልጥፍ",yourq:"ጥያቄህ...",send:"ላክ",settings:"ቅንብሮች",langlabel:"ቋንቋ",dark:"ጨለማ ሁነታ",logout:"ውጣ",like:"ወድጄዋለሁ",del:"ሰርዝ",now:"አሁን",min:"ደቂቃ",hr:"ሰዓት",day:"ቀን",e_name:"ስም እና የአባት ስም አስገባ።",e_id:"ትክክለኛ ኢሜይል አስገባ።",e_pw6:"የይለፍ ቃል ቢያንስ 6 ፊደላት መሆን አለበት።",e_pwm:"ሁለቱ የይለፍ ቃሎች አይመሳሰሉም።",typemsg:"መልእክት ጻፍ...",sugg:"በTechno Lite ላይ ያሉ ሰዎች",story:"ታሪክህ",storyph:"ታሪክ ጻፍ...",uploadvid:"ቪዲዮ አውጣ",vidph:"መግለጫ...",vidnote:"ገጹን ሲያድሱ ቪዲዮዎች ይጠፋሉ።",greet:"ሰላም! እንኳን ወደ Techno Lite በደህና መጡ።"}
+};
+function _t(k){return (T[LANG]&&T[LANG][k])||T.en[k]||k;}
+function setLang(l){
+  if(!T[l])l="om";LANG=l;document.documentElement.lang=l;
+  $("lang-a").value=l;$("lang-m").value=l;
+  document.querySelectorAll("[data-i]").forEach(function(n){n.textContent=_t(n.dataset.i);});
+  document.querySelectorAll("[data-p]").forEach(function(n){n.placeholder=_t(n.dataset.p);});
+  if(currentUser){loadPosts();renderExtra();}
+}
+$("lang-a").onchange=function(){setLang(this.value);};
+$("lang-m").onchange=function(){setLang(this.value);};
+
+function view(v){["login","signup"].forEach(function(n){$("v-"+n).classList.toggle("hide",n!==v);});}
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){view(b.dataset.go);};});
+
+$("su-go").onclick=async function(){
+  var f=$("su-f").value.trim(),l=$("su-l").value.trim(),email=$("su-id").value.trim(),p=$("su-pw").value,p2=$("su-pw2").value,e=$("su-err");
+  e.textContent="";
+  if(!f||!l){e.textContent=_t("e_name");return;}
+  if(!email.includes("@")){e.textContent=_t("e_id");return;}
+  if(p.length<6){e.textContent=_t("e_pw6");return;}
+  if(p!==p2){e.textContent=_t("e_pwm");return;}
+
+  $("su-go").disabled=true;
+  const { data, error } = await sb.auth.signUp({
+    email: email,
+    password: p,
+    options: { data: { full_name: f + " " + l } }
+  });
+  $("su-go").disabled=false;
+
+  if(error){ e.textContent = error.message; return; }
+  if(data.user){
+    currentUser = data.user;
+    enterApp();
+  }
+};
+
+$("li-go").onclick=async function(){
+  var email=$("li-id").value.trim(),p=$("li-pw").value,e=$("li-err");
+  e.textContent="";
+  $("li-go").disabled=true;
+  const { data, error } = await sb.auth.signInWithPassword({ email: email, password: p });
+  $("li-go").disabled=false;
+
+  if(error){ e.textContent = error.message; return; }
+  if(data.user){
+    currentUser = data.user;
+    enterApp();
+  }
+};
+
+$("logout").onclick=async function(){
+  await sb.auth.signOut();
+  currentUser = null;
+  $("app").classList.add("hide");
+  $("auth").classList.remove("hide");
+  view("login");
+};
+
+function enterApp(){
+  $("auth").classList.add("hide");
+  $("app").classList.remove("hide");
+  var name = (currentUser.user_metadata && currentUser.user_metadata.full_name) || currentUser.email.split("@")[0];
+  $("mav").textContent = name.charAt(0).toUpperCase();
+  $("mname").textContent = name;
+  $("mid").textContent = currentUser.email;
+
+  $("chat").innerHTML="";
+  var b=el("div","bub ai",_t("greet"));$("chat").appendChild(b);
+
+  loadPosts();
+  loadMessages();
+  renderExtra();
+  subscribeRealtime();
+}
+
+function go(t){
+  ["feed","fr","chat","vid","ai","menu"].forEach(function(n){$("t-"+n).classList.toggle("hide",n!==t);});
+  document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t);});
+  if(t==="chat") loadMessages();
+}
+$("nav").onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.t)go(b.dataset.t);};
+$("s-dark").onchange=function(){document.documentElement.dataset.theme=this.checked?"dark":"light";};
+
+async function loadPosts(){
+  const { data } = await sb.from('posts').select('*').order('created_at', { ascending: false });
+  var L = $("list"); L.innerHTML = "";
+  var usersSet = new Set();
+
+  if(data){
+    data.forEach(function(p){
+      usersSet.add(p.user_email);
+      var c = el("div","card"), top = el("div","top");
+      var authorName = p.user_email.split("@")[0];
+      top.appendChild(el("div","av", authorName.charAt(0).toUpperCase()));
+      var w = el("div");
+      w.appendChild(el("div","nm", authorName));
+      w.appendChild(el("div","tm", ago(p.created_at)));
+      top.appendChild(w); c.appendChild(top);
+      c.appendChild(el("div","tx", p.content));
+
+      var act = el("div","act");
+      var lk = el("button","g","👍 "+_t("like"));
+      lk.onclick = function(){ lk.classList.toggle("on"); };
+      act.appendChild(lk);
+
+      if(p.user_email === currentUser.email){
+        var d = el("button","g",_t("del"));
+        d.onclick = async function(){
+          await sb.from('posts').delete().eq('id', p.id);
+          loadPosts();
+        };
+        act.appendChild(d);
+      }
+      c.appendChild(act);
+      L.appendChild(c);
+    });
+  }
+
+  var sg = $("sugg"); sg.innerHTML = "";
+  usersSet.forEach(function(em){
+    if(em !== currentUser.email){
+      var row = el("div","top");
+      row.appendChild(el("div","av", em.charAt(0).toUpperCase()));
+      row.appendChild(el("div","nm", em.split("@")[0]));
+      sg.appendChild(row);
+    }
+  });
+}
+
+$("post").onclick = async function(){
+  var txt = $("np").value.trim();
+  if(!txt) return;
+  $("np").value = "";
+  await sb.from('posts').insert([{ user_email: currentUser.email, content: txt }]);
+  loadPosts();
+};
+
+async function loadMessages(){
+  const { data } = await sb.from('messages').select('*').order('created_at', { ascending: true }).limit(50);
+  var box = $("chmsgs"); box.innerHTML = "";
+  if(data){
+    data.forEach(function(m){
+      var isMe = m.sender_email === currentUser.email;
+      var d = el("div", "bub " + (isMe ? "me" : "ai"));
+      if(!isMe){
+        var sender = el("small", null, m.sender_email.split("@")[0] + "\n");
+        sender.style.display = "block";
+        sender.style.fontWeight = "bold";
+        d.appendChild(sender);
+      }
+      d.appendChild(document.createTextNode(m.text));
+      box.appendChild(d);
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+}
+
+async function sendChat(){
+  var txt = $("chin").value.trim();
+  if(!txt) return;
+  $("chin").value = "";
+  await sb.from('messages').insert([{ sender_email: currentUser.email, text: txt }]);
+  loadMessages();
+}
+$("chsend").onclick = sendChat;
+$("chin").addEventListener("keydown", function(e){ if(e.key==="Enter") sendChat(); });
+
+function subscribeRealtime(){
+  setInterval(function(){
+    if(!currentUser) return;
+    if(!$("t-chat").classList.contains("hide")) loadMessages();
+    if(!$("t-feed").classList.contains("hide")) loadPosts();
+  }, 4000);
+}
+
+var GR=["linear-gradient(160deg,#22d3ee,#6d5dfc)","linear-gradient(160deg,#f59e0b,#ef4444)","linear-gradient(160deg,#10b981,#0ea5e9)"];
+var CH={om:["Teeknooloojii salphaatti naaf ibsi","Poostii bareedaa naaf barreessi","Gorsa barnootaa naaf kenni"],en:["Explain technology simply","Write a nice post","Give me study tips"],am:["ቴክኖሎጂን በቀላሉ አብራራልኝ","ጥሩ ልጥፍ ጻፍልኝ","የጥናት ምክር ስጠኝ"]};
+
+function renderExtra(){
+  var st=$("stories"); st.innerHTML="";
+  var add=el("div","story add"); add.appendChild(el("div","plus","+")); add.appendChild(el("div",null,_t("story")));
+  add.onclick=function(){$("strow").classList.toggle("hide");}; st.appendChild(add);
+  localStories.forEach(function(s,i){
+    var d=el("div","story"); d.style.background=GR[i%GR.length];
+    d.appendChild(el("div","st",s.text)); d.appendChild(el("small",null,s.author)); st.appendChild(d);
+  });
+
+  var cp=$("chips"); cp.innerHTML="";
+  (CH[LANG]||CH.om).forEach(function(q){
+    var b=el("button","chip",q);
+    b.onclick=function(){$("aq").value=q;$("ask").click();};
+    cp.appendChild(b);
+  });
+}
+
+$("stgo").onclick=function(){
+  var t=$("sti").value.trim(); if(!t)return;
+  localStories.unshift({text:t, author:currentUser.email.split("@")[0]});
+  $("sti").value=""; $("strow").classList.add("hide"); renderExtra();
+};
+
+$("vpost").onclick=function(){
+  var f=$("vf").files[0]; if(!f)return;
+  var url=URL.createObjectURL(f), cap=$("vc").value.trim();
+  var c=el("div","card");
+  c.appendChild(el("div","nm",currentUser.email.split("@")[0]));
+  if(cap) c.appendChild(el("div","tx",cap));
+  var v=document.createElement("video"); v.src=url; v.controls=true; v.style.width="100%"; v.style.borderRadius="8px";
+  c.appendChild(v); $("vlist").prepend(c); $("vf").value=""; $("vc").value="";
+};
+
+$("ask").onclick=function(){
+  var q=$("aq").value.trim(); if(!q)return;
+  $("aq").value="";
+  $("chat").appendChild(el("div","bub me",q));
+  setTimeout(function(){
+    $("chat").appendChild(el("div","bub ai","Gaaffii kee: \""+q+"\" — Techno Lite AI amma hojii irra jira!"));
+    $("chat").scrollTop=$("chat").scrollHeight;
+  }, 500);
+};
+
+sb.auth.getSession().then(function(res){
+  if(res.data && res.data.session){
+    currentUser = res.data.session.user;
+    enterApp();
+  }
+});
+</script>
+</body>
+</html>
